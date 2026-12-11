@@ -1,0 +1,170 @@
+<% layout("/layouts/boilerplate") %>
+<%=success%>
+<style>
+    #filters{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .filter{
+        text-align: center;
+        margin-right: 2rem;
+        margin-top: 2rem;
+        opacity: 0.7;
+    }
+    .filter:hover{
+        opacity: 1;
+        cursor: pointer;
+    }
+    .filter a{
+        font-size: 0.9rem;
+        text-decoration: none;
+        color:black;
+    }
+    .tax-info{
+        display: none;
+    }
+    .tax-toggle{
+        border:1px solid black;
+        height:3.25rem;
+        border-radius: 1rem;
+        padding:1rem;
+        margin-left: 2rem;
+        display: flex;
+        align-items: center;
+    }
+    .category{
+        display:none;
+        background-color: #fe424d;
+        color:white;
+        border-radius: 25px;
+        
+        
+    }
+    .category button{
+        color:white;
+        border-radius: 25px;
+        
+    }
+    @media(max-width:768px){
+        .filter{
+            display:none;
+        }
+        .category{
+            display:inline;
+        }
+        .tax-toggle{
+            border:none;
+            margin-left: auto;
+        }
+    }
+    @media(max-width:448px){
+        .category-button{
+            display: none;
+        }
+        .form-check-label{
+            display: none;
+        }
+        
+    }
+    
+</style>
+<body>
+    <div id="filters">
+        <div class="filter">
+           <a href="/listings/filter/trending"><div> <i class="fa-solid fa-fire"></i></div>Trending</a>
+        </div>
+        <div class="filter">
+           
+            <a href="/listings/filter/rooms"><div> <i class="fa-solid fa-bed"></i></div>Rooms</a>
+        </div>
+        <div class="filter">
+           
+            <a href="/listings/filter/iconic_cities"><div> <i class="fa-solid fa-mountain-city"></i></div>Iconic cities</a>
+        </div>
+        <div class="filter">
+           
+            <a href="/listings/filter/mountains"><div><i class="fa-solid fa-mountain"></i></div>Mountains</a>
+        </div>
+        <div class="filter">
+           
+            <a href="/listings/filter/castles"><div> <i class="fa-brands fa-fort-awesome"></i></div>Castles</a>
+        </div>
+        <div class="filter">
+           
+            <a href="/listings/filter/amazing_pools"><div> <i class="fa-solid fa-person-swimming"></i></div>Amazing pools</a>
+        </div>
+        <div class="filter">
+           
+            <a href="/listings/filter/camping"><div><i class="fa-solid fa-campground"></i></div>Camping</a>
+        </div>
+        <div class="filter">
+           
+            <a href="/listings/filter/farms"><div> <i class="fa-solid fa-cow"></i></div>Farms</a>
+        </div>
+        <div class="filter">
+           
+            <a href="/listings/filter/arctic"><div><i class="fa-regular fa-snowflake"></i></div>Arctic</a>
+        </div>
+        <div class="filter">
+           
+            <a href="/listings/filter/domes"><div> <i class="fa-solid fa-igloo"></i></div>Domes</a>
+        </div>
+        <div class="filter">
+           
+            <a href="/listings/filter/boats"><div><i class="fa-solid fa-ship"></i></div>Boats</a>
+        </div>
+        <div class="dropdown category">
+            <button class="btn  dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Categories
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark">
+                <li><a class="dropdown-item active" href="#"><i class="fa-solid fa-fire"></i>Trending</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-bed"></i>Rooms</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-mountain-city"></i>Iconic cities</a></li>
+                <!-- <li><hr class="dropdown-divider"></li> -->
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-mountain"></i>Mountains</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-brands fa-fort-awesome"></i>Castles</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-person-swimming"></i>Amazing pool</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-campground"></i>Camping</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-regular fa-snowflake"></i>Arctic</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-cow"></i>Farms</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-ship"></i>Boats</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-igloo"></i>Domes</a></li>
+
+            </ul>
+        </div>
+        <div class="tax-toggle">
+            <div class="form-check-reverse form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+                <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- <form method="get" action="/listings/new">
+        <button>Create new Listing</button>
+    </form> -->
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <% for(let listing of filterlisting){ %>
+    <a href="/listings/<%=listing._id%>" class="listing-link">
+        <div class="card col listing-card" >
+  <img src="<%=listing.image.url %>" class="card-img-top" alt="listing-image" style="height:20rem;">
+  <div class="card-img-overlay"></div>
+  <div class="card-body">
+    <p class="card-text"><b><%=listing.title%></b><br>
+        &#8377; <%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %>
+        <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
+    </p>
+
+  </div>
+</div>
+    </a>
+<% } %>
+</div>
+   
+</body>
+<script src="/js/filter.js">
+    
+</script>

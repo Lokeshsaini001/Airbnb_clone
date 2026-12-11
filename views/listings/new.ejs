@@ -1,0 +1,103 @@
+<% layout("/layouts/boilerplate") %>
+<style>
+    .dropdown-toggle{
+        background-color: #fe424d;
+        color:white;
+    }
+    .dropdown-toggle:hover{
+        background-color: #ec777f;
+        color:white;
+    }
+    #add-filter{
+        width:9rem;
+        height: 2.3rem;
+        background-color: #fe424d;
+        color:white;
+        border-radius: 5px;
+        padding-left: 0.5rem;
+    }
+</style>
+<body>
+    <h3>Create a new Listing</h3>
+    <br><br>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+            <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+        
+        <div class="mb-3">
+            <label for="title" class="form-label">Title:</label>
+            <input name="listing[title]" type="text" placeholder="Add a catchy title" class="form-control" required>
+            <div class="valid-feedback">Title looks good</div>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description:</label>
+            <textarea name="listing[description]"  class="form-control" required></textarea>
+            <div class="invalid-feedback">Please enter a short description</div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="image" class="form-label">Image URL:</label>
+            <input name="listing[image]" type="file" class="form-control" required>
+        </div>
+        <div class="row">
+            <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price:</label>
+            <input name="listing[price]"  placeholder="1200" class="form-control" required>
+            <div class="invalid-feedback">Price should be valid</div>
+        </div>
+        <div class="mb-3 col-md-4">
+            <label for="country" class="form-label">country:</label>
+            <input name="listing[country]" type="text" placeholder="India" class="form-control" required>
+            <div class="invalid-feedback">Country should be valid</div>
+        </div>
+        <div class="mb-3 col-md-4">
+            
+                <!-- <label for="category" class="form-label">Category:</label>
+            <button class="btn  dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Categories
+            </button> -->
+            <!-- <ul class="dropdown-menu dropdown-menu-dark">
+                <li>"></li>
+                <li><a class="dropdown-item active" href="#"><i class="fa-solid fa-fire"></i>Trending</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-bed"></i>Rooms</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-mountain-city"></i>Iconic cities</a></li>
+                
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-mountain"></i>Mountains</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-brands fa-fort-awesome"></i>Castles</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-person-swimming"></i>Amazing pool</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-campground"></i>Camping</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-regular fa-snowflake"></i>Arctic</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-cow"></i>Farms</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-ship"></i>Boats</a></li>
+                <li><a class="dropdown-item" href="#"><i class="fa-solid fa-igloo"></i>Domes</a></li>
+
+            </ul> -->
+            <label for="add-filter" class="form-label">Category:</label>
+            <br>
+            <select name="listing[category]" class="form-select" id="add-filter">
+                <option class="dropdown-item active" value="trending">Trending</option>
+                <option class="dropdown-item active" value="rooms">Rooms</option>
+                <option class="dropdown-item active" value="iconic_cities">Iconic cities</option>
+                <option class="dropdown-item active" value="mountains">Mountains</option>
+                <option class="dropdown-item active" value="castles">Castles</option>
+                <option class="dropdown-item active" value="amazing_pools">Amazing pool</option>
+                <option class="dropdown-item active" value="camping">Camping</option>
+                <option class="dropdown-item active" value="arctic">Arctic</option>
+                <option class="dropdown-item active" value="farms">Farms</option>
+                <option class="dropdown-item active" value="boats">Boats</option>
+                <option class="dropdown-item active" value="domes">Domes</option>
+            </select>
+        
+        </div>
+        </div>
+        <div class="mb-3">
+            <label for="location" class="form-label">Location:</label>
+            <input name="listing[location]" type="text" placeholder="goa" class="form-control" required>
+            <div class="invalid-feedback">Location should be valid</div>
+        </div>
+        <button class="btn btn-dark add-btn mt-3">Add</button>
+        <br><br>
+    </form>
+        </div>
+    </div>
+</body>
