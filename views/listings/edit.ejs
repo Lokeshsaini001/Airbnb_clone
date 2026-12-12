@@ -38,6 +38,21 @@
                 <input name="listing[country]" class="form-control" type="text" value="<%listing.country %>" required>
                 <div class="invalid-feedback">Country should be valid</div>
             </div>
+            <label for="add-filter" class="form-label">Category:</label>
+            <br>
+            <select name="listing[category]" class="form-select" id="add-filter">
+                <option class="dropdown-item active" value="trending">Trending</option>
+                <option class="dropdown-item active" value="rooms">Rooms</option>
+                <option class="dropdown-item active" value="iconic_cities">Iconic cities</option>
+                <option class="dropdown-item active" value="mountains">Mountains</option>
+                <option class="dropdown-item active" value="castles">Castles</option>
+                <option class="dropdown-item active" value="amazing_pools">Amazing pool</option>
+                <option class="dropdown-item active" value="camping">Camping</option>
+                <option class="dropdown-item active" value="arctic">Arctic</option>
+                <option class="dropdown-item active" value="farms">Farms</option>
+                <option class="dropdown-item active" value="boats">Boats</option>
+                <option class="dropdown-item active" value="domes">Domes</option>
+            </select>
         </div>
         <div class="mb-3">
             <label for="location" class="form-label">Location:</label>
