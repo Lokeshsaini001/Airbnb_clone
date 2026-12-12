@@ -6,7 +6,7 @@ const {storage}=require("../cloudConfig.js");
 const upload=multer({storage});
 
 const Listing=require("../models/listing.js");
-const {isLoggedin,isOwner,validationListing}=require("../middleware.js");
+const {isLoggedin,isOwner,validationListing}=require("../utils/middleware.js");
 const listingController=require("../controllers/listings.js");
 
 router.route("/")

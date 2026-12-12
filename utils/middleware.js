@@ -1,7 +1,7 @@
-const Listing=require("./models/listing");
-const ExpressError=require("./utils/ExpressError.js");
-const {listingSchema,reviewSchema}=require("./schema.js");
-const Review=require("./models/review");
+const Listing=require("../models/listing.js");
+const ExpressError=require("./ExpressError.js");
+const {listingSchema,reviewSchema}=require("../schema.js");
+const Review=require("../models/review.js");
 
 module.exports.isLoggedin=(req,res,next)=>{
     if(!req.isAuthenticated()){
