@@ -111,7 +111,7 @@ app.get("/listings/filter/:category",async (req,res)=>{
     res.render("listings/filter.ejs",{filterlisting});
 });
 
-app.use("/listings",listingRouter);
+app.use("/",listingRouter);
 app.use("/listings/:id/reviews",reviewRouter);
 app.use("/",userRouter);
 
