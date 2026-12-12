@@ -7,7 +7,7 @@ module.exports.listingSchema=Joi.object({
         location:Joi.string().required(),
         country:Joi.string().required(),
         image:Joi.string().allow("",null),
-        category: Joi.string().valid("trending","rooms", "iconic_cities", "mountains", "castles", "amazing_pools", "camping", "farms", "arctic").required()
+        category: Joi.string().valid("trending","rooms", "iconic_cities", "mountains", "castles", "amazing_pools", "camping", "farms", "arctic","boats","domes").required()
   
     }).required()
 }
